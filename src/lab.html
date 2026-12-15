@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>ניגון לפי הלב — מעבדה</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header>
+    <h1>ניגון לפי הלב <small>מעבדה</small></h1>
+    <p class="hint">הניתוח רץ כולו על המחשב הזה. הקבצים לא נשלחים לשום מקום ולא מועתקים.</p>
+  </header>
+
+  <section class="panel">
+    <h2>1. מודל</h2>
+    <button id="load-model">טעינת המודל</button>
+    <span id="model-status" class="status">בפעם הראשונה יורדים כ-160MB. אחר כך הטעינה מהמטמון של הדפדפן.</span>
+    <progress id="model-progress" max="100" value="0" hidden></progress>
+  </section>
+
+  <section class="panel">
+    <h2>2. ניגונים</h2>
+    <label class="button">בחירת תיקייה
+      <input id="pick-folder" type="file" webkitdirectory multiple hidden>
+    </label>
+    <label class="button secondary">או בחירת קבצים
+      <input id="pick-files" type="file" accept="audio/*" multiple hidden>
+    </label>
+    <button id="analyze" disabled>ניתוח</button>
+    <span id="analyze-status" class="status"></span>
+  </section>
+
+  <section class="panel">
+    <h2>3. מגרש ניסוי לתיאורים</h2>
+    <p class="hint">תיאור מוזיקלי באנגלית מדרג את כל הניגונים שנותחו. כך בודקים תיאור חדש לפני שמכניסים אותו למילון.</p>
+    <form id="playground">
+      <input id="playground-text" dir="ltr" placeholder="e.g. slow emotional violin melody" disabled>
+      <button id="playground-run" disabled>דירוג</button>
+    </form>
+    <ol id="playground-results"></ol>
+  </section>
+
+  <section class="panel">
+    <h2>4. תוצאות</h2>
+    <p class="hint">ליד כל תגית: ✓ אם היא נכונה, ✗ אם לא. תגית נכונה שחסרה אפשר להוסיף מהרשימה.</p>
+    <div id="results"></div>
+    <div class="export">
+      <button id="export-json" disabled>ייצוא JSON</button>
+      <button id="export-csv" disabled>ייצוא CSV (אקסל)</button>
+    </div>
+  </section>
+
+  <script type="module" src="lab.js"></script>
+</body>
+</html>

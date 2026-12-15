@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "ניגון לפי הלב — מעבדה",
+  "short_name": "ניגון לפי הלב",
+  "version": "0.1.0",
+  "description": "ניסוי: תיוג ניגונים לפי תחושה, אירוע וסגנון, על המחשב בלבד.",
+  "action": { "default_title": "פתיחת המעבדה" },
+  "background": { "service_worker": "background.js" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

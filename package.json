@@ -1,0 +1,17 @@
+{
+  "name": "niggun-mood",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension: search a music library by feeling and occasion (CLAP, on-device)",
+  "scripts": {
+    "build": "node build.mjs",
+    "test-audio": "node tools/make-test-audio.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
