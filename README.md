@@ -34,6 +34,9 @@ config.json  preprocessor_config.json  tokenizer.json  tokenizer_config.json
 onnx/audio_model_quantized.onnx  onnx/text_model_quantized.onnx
 ```
 
+To get them without downloading from huggingface.co, run the `fetch-model` GitHub Actions workflow,
+download `clap-htsat-unfused.zip` from the `model-clap-htsat-unfused` release, and extract it into `models/`.
+
 If they are missing, the build prints a warning and the extension downloads the model on first use (~160MB).
 
 Check the model without a browser:

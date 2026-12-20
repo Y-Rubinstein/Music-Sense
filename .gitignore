@@ -4,3 +4,5 @@ test-audio/
 *.log
 .DS_Store
 models/
+.env
+.claude/settings.local.json

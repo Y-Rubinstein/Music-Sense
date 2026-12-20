@@ -1,0 +1,49 @@
+# Downloads the CLAP model files from huggingface on GitHub's servers and publishes
+# them as a release asset, so they can be downloaded from github.com (decision 18).
+# Runs on manual dispatch, or when this file is pushed on any branch.
+name: fetch-model
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/fetch-model.yml
+
+permissions:
+  contents: write
+
+env:
+  MODEL_ID: Xenova/clap-htsat-unfused
+  TAG: model-clap-htsat-unfused
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the model files listed in tools/model-files.mjs
+        run: |
+          files=$(node -e "import('./tools/model-files.mjs').then(m => console.log(m.MODEL_FILES.join('\n')))")
+          for f in $files; do
+            curl -fsSL --retry 3 --create-dirs \
+              -o "models/$MODEL_ID/$f" \
+              "https://huggingface.co/$MODEL_ID/resolve/main/$f"
+          done
+          ls -lR models
+
+      - name: Pack into one zip (extract it into models/)
+        run: |
+          cd models
+          zip -r ../clap-htsat-unfused.zip "$MODEL_ID"
+          cd ..
+          sha256sum clap-htsat-unfused.zip | tee clap-htsat-unfused.zip.sha256
+
+      - name: Publish as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 ||
+            gh release create "$TAG" --title "CLAP model files" \
+              --notes "Model files for $MODEL_ID. Extract the zip into models/ and rebuild."
+          gh release upload "$TAG" clap-htsat-unfused.zip clap-htsat-unfused.zip.sha256 --clobber
